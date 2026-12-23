@@ -167,8 +167,8 @@ footer button { border: 0; background: none; color: var(--muted); }
 .cv-modal { width: min(560px, 100%); padding: 28px; }
 .cv-modal h2 { margin: 0 0 18px; }
 .cv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.cv-grid button { min-height: 74px; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--text); padding: 12px; }
-.cv-grid button:disabled { cursor: not-allowed; opacity: .65; }
+.cv-grid a { min-height: 74px; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--text); padding: 12px; transition: border-color .2s ease, transform .2s ease; }
+.cv-grid a:hover { border-color: var(--accent); transform: translateY(-2px); }
 .cv-grid span, .cv-grid small { display: block; }
 .cv-grid small { margin-top: 5px; color: var(--muted); overflow-wrap: anywhere; }
 .missing-cv { margin-top: 14px; border: 1px solid rgba(155,141,247,.2); border-radius: 12px; padding: 12px; color: var(--muted); font-size: 12px; }

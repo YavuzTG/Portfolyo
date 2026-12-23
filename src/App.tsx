@@ -259,13 +259,18 @@ function App() {
             <button className="modal-close" onClick={() => setCvOpen(false)} aria-label={t('close')}><X size={20} /></button>
             <h2>{t('cvTitle')}</h2>
             <div className="cv-grid">
-              {cvFiles.map(([label, file]) => (
-                <button key={file} disabled title={t('missingCv')}>
-                  <span>{label}</span><small>{file}</small>
-                </button>
-              ))}
+              {cvFiles.map(([, file]) => {
+                const label = file.includes('_TR_')
+                  ? `Türkçe ${file.includes('_ATS') ? 'ATS' : 'Modern'}`
+                  : `English ${file.includes('_ATS') ? 'ATS' : 'Modern'}`
+                return (
+                  <a key={file} href={`/cv/${file}`} download={file}>
+                    <span>{en && file.includes('_TR_') ? `Turkish ${file.includes('_ATS') ? 'ATS' : 'Modern'}` : en ? `English ${file.includes('_ATS') ? 'ATS' : 'Modern'}` : label}</span>
+                    <small>{file}</small>
+                  </a>
+                )
+              })}
             </div>
-            <div className="missing-cv"><strong>{t('missingCv')}</strong><p>{t('missingCvText')}</p><code>public/cv</code></div>
           </motion.article>
         </div>
       )}
